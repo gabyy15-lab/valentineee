@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine? 💗</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+  .container {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    max-width: 600px;
+    position: relative;
+  }
+  h1 {
+    font-size: 2rem;
+    color: #ff4d6d;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+    position: relative;
+  }
+  #yesBtn {
+    background: #ff4d6d;
+    color: white;
+  }
+  #yesBtn:hover {
+    transform: scale(1.1);
+  }
+  #noBtn {
+    background: #ccc;
+    color: #000;
+    position: relative; /* next to yes button */
+    z-index: 9999;
+  }
+  .message {
+    display: none;
+    margin-top: 20px;
+    font-size: 1.4rem;
+    color: #ff4d6d;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  #letter {
+    margin-top: 20px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #444;
+    max-height: 250px;      
+    overflow-y: auto;       
+    opacity: 0;
+    transition: opacity 2s ease;
+    white-space: pre-wrap;
+    padding-right: 5px;
+  }
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp 4s linear infinite;
+    color: #ff4d6d;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-700px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1 id="title">Will you be my Valentine? ❤️</h1>
+  <div style="display:flex; justify-content:center; gap:15px;">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+  <div class="message" id="message">Yayyy!! I can't wait 💕</div>
+  <div id="letter"></div>
+  <audio id="bgMusic" loop>
+    <source src="song.baby.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const letterDiv = document.getElementById("letter");
+const title = document.getElementById("title");
+const bgMusic = document.getElementById("bgMusic");
+
+// ---------------- YES BUTTON ----------------
+yesBtn.addEventListener("click", () => {
+  title.style.display = "none";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+  message.style.display = "block";
+  setTimeout(() => message.style.opacity = "1", 100);
+  letterDiv.style.opacity = "1";
+
+  // Typewriter effect
+  typeWriter(`I LOVE YOU SO MUCHH BABBYYY!!! If you see this it means you said yes and you're my first valentine ever. You're the love of my life and I want to spend the rest of my life with you. I'm writing this just missing you a lot. I realised that I literally love you so much and just your presence not being around me makes me miss you so much. I realises that you are a part of me. A part of me that's missing. You my love, make me feel like I really matter and feel so loved. I'm hopelessly in love with you sweetheart. You're the spark that keeps me alive and keeps going every day making me feel so special. You make that little kid inside me feel so loved and happy. I'm so glad that I have you in my life. I really couldn't know what I would be doing without you darling. You're the person that I always run when the world feels heavy and when I need someone to talk to. However I would be feeling I'm always running to you and I know you're going to be there for me always making me feel so much better. I love the time we spend together and the laughter between us having fun doing whatever. As much as we would call and be together I'm still missing you exact time you're going. I love your voice and to hear you laughing knowing you're happy either if it's with me or with anyone else. It always makes my heart feel warm and happy for seeing you like that. This letter is not much baby but it's just because I miss you and I love you so much my beautiful and sweet girl😚💗. 
+With love, Your sweet boy`);
+
+  createHearts();
+
+  // Play music on click
+  bgMusic.volume = 0.7;
+  bgMusic.play();
+});
+
+// ---------------- TYPEWRITER ----------------
+function typeWriter(text){
+  let i = 0;
+  letterDiv.innerHTML = "";
+
+  function typing() {
+    if(i < text.length){
+      letterDiv.innerHTML += text.charAt(i);
+      i++;
+      letterDiv.scrollTop = letterDiv.scrollHeight; // auto-scroll to bottom while typing
+      setTimeout(typing, 55); // <-- 55ms per character
+    } else {
+      // After typing finishes, scroll back to top so user sees start
+      letterDiv.scrollTop = 0;
+    }
+  }
+  typing();
+}
+
+// ---------------- FLOATING HEARTS ----------------
+function createHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  },300);
+}
+
+// ---------------- NO BUTTON MOVES ON HOVER ----------------
+noBtn.addEventListener("mouseover", () => {
+  const padding = 10;
+  const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+  noBtn.style.position = "fixed";
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+});
+</script>
+</body>
+</html>
